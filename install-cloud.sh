@@ -69,7 +69,7 @@ PG_IMAGE="pgvector/pgvector:pg17"
 OLLAMA_IMAGE="ollama/ollama:latest"
 DEFAULT_OLLAMA_MODEL="qwen3:4b"
 # The release signing key (a minisign public key string); empty until the first signed release.
-RELEASE_PUBKEY=""
+RELEASE_PUBKEY="RWSkGej1VewCNO3PEhPsg9S2oD8hGJqhIzTL+7reYA8AYg6SsfIssMML"
 
 min_from="" dir="" domain="" email="" version="" image="" auto="" yes=0 dry=0 docker_install=1 skip_dns=0 upgrade=0
 profile="" dburl="${VENOM_DATABASE_URL:-}" backups="" keep="" bdir="" models="" provider="" pkey="${VENOM_PROVIDER_KEY:-}"
@@ -854,7 +854,7 @@ dir="${VENOM_CLOUD_DIR:-$here}"
 [ -f "$dir/docker-compose.yml" ] || { echo "petawork-cloud: no install in $dir" >&2; exit 1; }
 cd "$dir"
 # The release signing key (a minisign public key string); empty until the first signed release.
-RELEASE_PUBKEY=""
+RELEASE_PUBKEY="RWSkGej1VewCNO3PEhPsg9S2oD8hGJqhIzTL+7reYA8AYg6SsfIssMML"
 RELEASES="${VENOM_RELEASES_URL:-https://github.com/elishahbiz/venom-releases/releases}"
 RAW="${VENOM_RAW_URL:-https://raw.githubusercontent.com/elishahbiz/venom-releases/main}"
 self="$bin_/$(basename "$me")"
