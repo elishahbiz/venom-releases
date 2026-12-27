@@ -212,7 +212,7 @@ main() {
 		return
 	fi
 	say "Next, in the dashboard: install Ollama if it asks, then Connect to Petawork Cloud with a join token"
-	say "from https://cloud.petawork.ai (Daemons, Connect a daemon). Docs: https://cloud.petawork.ai/daemon"
+	say "from https://cloud.petawork.ai (Machines, Connect a daemon). Docs: https://cloud.petawork.ai/daemon"
 }
 
 main "$@"

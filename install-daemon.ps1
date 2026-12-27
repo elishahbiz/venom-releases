@@ -125,7 +125,7 @@ function Install-PetaworkDaemon {
 		if ($LASTEXITCODE -ne 0) { throw 'petawork-daemon install: the daemon did not start; see petawork-daemon logs' }
 		Write-Host ''
 		Write-Host 'Next, in the dashboard: install Ollama if it asks, then Connect to Petawork Cloud with a join token'
-		Write-Host 'from https://cloud.petawork.ai (Daemons, Connect a daemon). Docs: https://cloud.petawork.ai/daemon'
+		Write-Host 'from https://cloud.petawork.ai (Machines, Connect a daemon). Docs: https://cloud.petawork.ai/daemon'
 	} finally {
 		Remove-Item -Recurse -Force -LiteralPath $tmp -ErrorAction SilentlyContinue
 	}
