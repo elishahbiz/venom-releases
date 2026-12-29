@@ -207,8 +207,21 @@ main() {
 		fi
 	fi
 	say ""
+	# `setup` (COR-579) connects a machine and asks about coding tasks and GitHub jobs in one command. Only a
+	# release whose help lists it is told to use it, so a pinned older version keeps the old words.
+	has_setup=""
+	"$run" help 2>/dev/null | grep -Eq '^[[:space:]]+setup[[:space:]]' && has_setup=1
 	if "$run" status 2>/dev/null | grep -q 'connected to'; then
+		if [ -n "$has_setup" ] && ! "$run" code status --json 2>/dev/null | grep -Eq '"joined": ?true'; then
+			say "To let this machine take coding tasks or GitHub jobs, run: $bin_dir/petawork-daemon setup"
+		fi
 		say "Docs: https://cloud.petawork.ai/daemon"
+		return
+	fi
+	if [ -n "$has_setup" ]; then
+		say "Next: $bin_dir/petawork-daemon setup connects this machine to Petawork Cloud with a join token from"
+		say "https://cloud.petawork.ai (Machines, Connect a daemon), then asks whether it takes coding tasks or GitHub jobs."
+		say "Or in the dashboard: install Ollama if it asks, then Connect to Petawork Cloud. Docs: https://cloud.petawork.ai/daemon"
 		return
 	fi
 	say "Next, in the dashboard: install Ollama if it asks, then Connect to Petawork Cloud with a join token"
