@@ -151,7 +151,7 @@ cut.
 There is no OS sandbox on Windows. petawork says so when it starts, asks before shell commands that
 would run sandboxed on macOS or Linux (yolo keeps asking like accept-edits) and does not offer auto
 mode. It gets less testing than macOS and Linux; if something breaks, tell us at
-joel@elishah.biz.
+joshua@petawork.ai.
 
 ## License
 
