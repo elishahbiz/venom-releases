@@ -179,6 +179,7 @@ main() {
 	fi
 	say ""
 	say "Petawork daemon $installed installed: $bin_dir/petawork-daemon -> $dest (venom-daemon works too)"
+	say "It installs new releases by itself when idle. To update by hand instead: $bin_dir/petawork-daemon config updates=off"
 	case "$os" in
 	darwin) say "Launch it any time from Applications: Petawork Daemon." ;;
 	linux) say "Launch it any time from your app launcher: Petawork Daemon." ;;
